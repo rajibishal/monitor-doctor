@@ -1,0 +1,32 @@
+# --- Private data: never commit ---------------------------------------
+# Your real (company) config. Keep it in ~/.config/monitor-doctor/ instead.
+*.local.toml
+config.toml
+# Secrets
+.env
+.env.*
+# Terms the privacy check looks for (company names, hostnames, emails)
+.privacy-denylist
+# Real monitor exports, reports and generated fixes
+exports/
+reports/
+fixes/
+*.xlsx
+*-report.html
+monitors*.json
+!examples/demo_monitors.json
+
+# --- Python -----------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+
+# --- OS / editors -----------------------------------------------------
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,28 @@
+# Example config for the demo data. Copy it to make your own:
+#
+#   mkdir -p ~/.config/monitor-doctor
+#   cp examples/monitor-doctor.example.toml ~/.config/monitor-doctor/config.toml
+#
+# Keep your real config OUTSIDE this repository (or name it
+# monitor-doctor.local.toml, which .gitignore excludes).
+# Never put API or app keys here: use DD_API_KEY / DD_APP_KEY env vars.
+
+[datadog]
+site = "datadoghq.com"          # datadoghq.eu, us3.datadoghq.com, ap1.datadoghq.com, ...
+
+[rules]
+required_tags = ["team", "env"]
+critical_only = true             # flag warning thresholds (MD003)
+min_evaluation_delay = 300       # seconds, for cloud metrics (MD005)
+low_frequency_prefixes = ["aws.", "azure.", "gcp."]
+no_data_scope = "connectivity"   # MD004: "connectivity" (DB can_connect checks) or "all"
+no_data_metric_prefixes = ["oracle.", "mysql.", "postgresql.", "postgres.", "sqlserver.", "mongodb.", "redis.", "aws.rds."]
+allowed_handles = ["ops-team@example.com", "slack-ops", "slack-db-alerts"]
+disabled_rules = []              # e.g. ["MD009"]
+
+[fix]
+notification_handle = "@ops-team@example.com"
+
+[fix.tags]
+team = "platform"
+env = "prod"

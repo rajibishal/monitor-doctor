@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "monitor-doctor"
+version = "0.1.0"
+description = "Audit Datadog monitors for missing tags, silent alerts, no-data gaps and other hygiene problems. Read-only, zero dependencies."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Rajib Bishal" }]
+keywords = ["datadog", "monitoring", "observability", "sre", "alerting", "audit"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Environment :: Console",
+  "Topic :: System :: Monitoring",
+]
+dependencies = []
+
+[project.optional-dependencies]
+excel = ["openpyxl>=3.1"]
+dev = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://github.com/rajibishal/monitor-doctor"
+Issues = "https://github.com/rajibishal/monitor-doctor/issues"
+
+[project.scripts]
+monitor-doctor = "monitor_doctor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
