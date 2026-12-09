@@ -1,5 +1,7 @@
 # monitor-doctor 🩺
 
+[![CI](https://github.com/rajibishal/monitor-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/rajibishal/monitor-doctor/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.11%2B-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 **Find the Datadog monitors that will fail you before an incident does.**
 
 Teams inherit hundreds of monitors: some notify nobody, some never fire when a database goes silent, some flap on late cloud metrics, some were muted "for a minute" a year ago. `monitor-doctor` scans every monitor, flags these problems, scores your monitoring health and writes corrected JSON you can import.
